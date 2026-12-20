@@ -1,0 +1,335 @@
+ activity_id |   full_name   | activity_date |         route_name          | distance_km | finish_time_sec 
+-------------+---------------+---------------+-----------------------------+-------------+-----------------
+        1317 | Ali Mirza     | 2026-11-14    | Jallo Park 6K Trail         |        6.00 |            2122
+        1319 | Adeel Nawaz   | 2026-11-14    | Gulberg Main Boulevard 4K   |        4.00 |            1536
+        1323 | Omar Khan     | 2026-11-14    | Thokar Niaz Baig 14K Hills  |       14.00 |            5091
+        1325 | Noor Mirza    | 2026-11-14    | Cantt Green Belt 8K Loop    |        8.00 |            3111
+        1336 | Saad Chaudhry | 2026-11-14    | Bund Road 10K Out-and-Back  |       10.00 |            4114
+        1337 | Kamran Butt   | 2026-11-14    | Bund Road 10K Out-and-Back  |       10.00 |            3583
+        1346 | Hira Abbasi   | 2026-11-14    | Liberty Market 3.5K Fun Run |        3.50 |            1408
+        1347 | Mahnoor Awan  | 2026-11-14    | Cantt Green Belt 8K Loop    |        8.00 |            2495
+        1349 | Noman Sheikh  | 2026-11-14    | Johar Town 5K Loop          |        5.00 |            2128
+        1301 | Ali Mirza     | 2026-11-13    | Gulberg Main Boulevard 4K   |        4.00 |            1541
+(10 rows)
+
+ activity_id |    full_name    |     team_name     | activity_date | goals | assists | minutes_played 
+-------------+-----------------+-------------------+---------------+-------+---------+----------------
+        1316 | Ali Mirza       | DHA Warriors      | 2026-11-14    |     1 |       0 |             32
+        1321 | Farhan Chaudhry | Johar Town United | 2026-11-14    |     0 |       0 |             90
+        1322 | Zainab Khan     | DHA Warriors      | 2026-11-14    |     0 |       2 |             89
+        1324 | Usman Khan      | DHA Warriors      | 2026-11-14    |     0 |       0 |             52
+        1327 | Kamran Raza     | Johar Town United | 2026-11-14    |     1 |       1 |             87
+        1328 | Laiba Baig      | DHA Warriors      | 2026-11-14    |     0 |       0 |             90
+        1330 | Farhan Abbasi   | DHA Warriors      | 2026-11-14    |     1 |       0 |             67
+        1332 | Rabia Hashmi    | DHA Warriors      | 2026-11-14    |     1 |       1 |             65
+        1335 | Rizwan Hashmi   | DHA Warriors      | 2026-11-14    |     0 |       0 |             51
+        1338 | Omar Awan       | DHA Warriors      | 2026-11-14    |     0 |       2 |             90
+(10 rows)
+
+ activity_id |  full_name   | set_number |        exercise_name        | reps | weight_kg 
+-------------+--------------+------------+-----------------------------+------+-----------
+           2 | Taimur Mirza |          1 | Incline Barbell Bench Press |    5 |     55.00
+           2 | Taimur Mirza |          2 | Incline Barbell Bench Press |    5 |     55.00
+           2 | Taimur Mirza |          3 | Incline Barbell Bench Press |    5 |     55.00
+           2 | Taimur Mirza |          4 | Incline Barbell Bench Press |    4 |     55.00
+           2 | Taimur Mirza |          5 | Incline Barbell Bench Press |    5 |     52.50
+           2 | Taimur Mirza |          6 | Overhead Press              |    7 |     37.50
+           2 | Taimur Mirza |          7 | Overhead Press              |    7 |     37.50
+           2 | Taimur Mirza |          8 | Overhead Press              |    9 |     37.50
+           2 | Taimur Mirza |          9 | Overhead Press              |    8 |     37.50
+           2 | Taimur Mirza |         10 | Cable Fly                   |    6 |     15.00
+           2 | Taimur Mirza |         11 | Cable Fly                   |    7 |     15.00
+           2 | Taimur Mirza |         12 | Cable Fly                   |    7 |     15.00
+           2 | Taimur Mirza |         13 | Cable Fly                   |    6 |     15.00
+           2 | Taimur Mirza |         14 | Triceps Pushdown            |    9 |     27.50
+           2 | Taimur Mirza |         15 | Triceps Pushdown            |    8 |     27.50
+           2 | Taimur Mirza |         16 | Triceps Pushdown            |    8 |     27.50
+           2 | Taimur Mirza |         17 | Triceps Pushdown            |    7 |     27.50
+           2 | Taimur Mirza |         18 | Lateral Raise               |    9 |      7.50
+           2 | Taimur Mirza |         19 | Lateral Raise               |    8 |      7.50
+           2 | Taimur Mirza |         20 | Lateral Raise               |    8 |      7.50
+(20 rows)
+
+ competition_id |           title            |  participant  |  organizer  |    registered_at    
+----------------+----------------------------+---------------+-------------+---------------------
+              1 | October Fastest Run Sprint | Taimur Mirza  | Junaid Baig | 2026-09-10 08:00:00
+              1 | October Fastest Run Sprint | Rabia Malik   | Junaid Baig | 2026-09-24 13:50:00
+              1 | October Fastest Run Sprint | Saad Gill     | Junaid Baig | 2026-09-24 18:36:00
+              1 | October Fastest Run Sprint | Zainab Khan   | Junaid Baig | 2026-09-22 22:09:00
+              1 | October Fastest Run Sprint | Junaid Nawaz  | Junaid Baig | 2026-09-10 07:34:00
+              1 | October Fastest Run Sprint | Amna Iqbal    | Junaid Baig | 2026-09-15 21:43:00
+              1 | October Fastest Run Sprint | Farhan Abbasi | Junaid Baig | 2026-09-12 10:54:00
+              1 | October Fastest Run Sprint | Ahmed Lodhi   | Junaid Baig | 2026-09-22 12:07:00
+              1 | October Fastest Run Sprint | Danish Raza   | Junaid Baig | 2026-09-12 12:41:00
+              1 | October Fastest Run Sprint | Talha Bhatti  | Junaid Baig | 2026-09-26 03:38:00
+(10 rows)
+
+ user_id |  full_name  |  role   
+---------+-------------+---------
+       6 | Noman Mirza | ANALYST
+       7 | Noman Aslam | ANALYST
+(2 rows)
+
+ team_id |       team_name       | members 
+---------+-----------------------+---------
+       2 | Gulberg Strikers      |      11
+       3 | Model Town FC         |      11
+       4 | DHA Warriors          |      11
+       1 | Lahore XI             |      10
+       6 | Walled City Lions     |       9
+       7 | Canal Runners         |       9
+       9 | Sunrise Striders      |       9
+      10 | Iron Lahore           |       9
+       5 | Johar Town United     |       8
+       8 | Ravi Road Club        |       8
+      12 | Powerhouse Collective |       8
+      11 | Barbell Brotherhood   |       7
+(12 rows)
+
+ route_id |         route_name          | runs 
+----------+-----------------------------+------
+       16 | Ravi Riverside 9K Trail     |   36
+       10 | Greater Iqbal Park 5K Loop  |   34
+        5 | Bund Road 10K Out-and-Back  |   33
+        4 | Jallo Park 6K Trail         |   32
+       14 | Wagah Road 12K Tempo        |   30
+       17 | Gulberg Main Boulevard 4K   |   30
+       18 | Bahria Town 10K Loop        |   30
+        2 | Race Course Park 3K Loop    |   29
+       15 | Johar Town 5K Loop          |   28
+       20 | Liberty Market 3.5K Fun Run |   28
+        1 | Canal Bank 5K Loop          |   25
+        9 | DHA Phase 5 5K Loop         |   25
+       12 | Model Town Park 2.5K Loop   |   24
+        3 | Gaddafi Stadium 4K Circuit  |   23
+        6 | Cantt Green Belt 8K Loop    |   23
+       13 | Lahore Fort Heritage 7K Run |   23
+       11 | Shalimar Gardens 3K Loop    |   19
+        7 | Ring Road Service Lane 15K  |   14
+(18 rows)
+
+ competition_id |           title           | entries | max_participants | capacity_pct 
+----------------+---------------------------+---------+------------------+--------------
+              4 | Lahore Football Goals Cup |      16 |               16 |       100.00
+              8 | Early Season Goals Derby  |      10 |               12 |        83.33
+              5 | November Distance Dash    |      20 |               25 |        80.00
+(3 rows)
+
+ activity_id |  full_name   |     route_name     | finish_time_sec | route_average_sec 
+-------------+--------------+--------------------+-----------------+-------------------
+         651 | Noman Butt   | Canal Bank 5K Loop |            1271 |           1815.68
+        1278 | Talha Bhatti | Canal Bank 5K Loop |            1343 |           1815.68
+         657 | Rabia Malik  | Canal Bank 5K Loop |            1533 |           1815.68
+         816 | Rabia Malik  | Canal Bank 5K Loop |            1551 |           1815.68
+         175 | Mahnoor Awan | Canal Bank 5K Loop |            1559 |           1815.68
+         122 | Junaid Baig  | Canal Bank 5K Loop |            1596 |           1815.68
+         150 | Mahnoor Awan | Canal Bank 5K Loop |            1617 |           1815.68
+         747 | Laiba Baig   | Canal Bank 5K Loop |            1716 |           1815.68
+         465 | Haris Rana   | Canal Bank 5K Loop |            1772 |           1815.68
+         492 | Saad Gill    | Canal Bank 5K Loop |            1793 |           1815.68
+(10 rows)
+
+ competition_id |           title            | entries 
+----------------+----------------------------+---------
+              2 | October Distance Challenge |      21
+              5 | November Distance Dash     |      20
+              3 | Iron October Max Lift      |      17
+              4 | Lahore Football Goals Cup  |      16
+(4 rows)
+
+ exercise_id |        exercise_name        
+-------------+-----------------------------
+           3 | Decline Barbell Bench Press
+          14 | Sumo Deadlift
+          15 | Deficit Deadlift
+          23 | Arnold Press
+(4 rows)
+
+ competition_rank |    full_name    | score 
+------------------+-----------------+-------
+                1 | Farhan Abbasi   |  7.00
+                1 | Omar Awan       |  7.00
+                3 | Ali Mirza       |  4.00
+                4 | Noman Sheikh    |  3.00
+                5 | Farhan Javed    |  2.00
+                5 | Saad Gill       |  2.00
+                7 | Haris Rehman    |  1.00
+                7 | Farhan Chaudhry |  1.00
+                7 | Kamran Raza     |  1.00
+                7 | Sara Baig       |  1.00
+               11 | Zainab Khan     |  0.00
+               11 | Laiba Baig      |  0.00
+               11 | Rabia Hashmi    |  0.00
+               11 | Rizwan Hashmi   |  0.00
+               11 | Danish Raza     |  0.00
+                  | Haris Rana      |      
+(16 rows)
+
+ exercise_id |        exercise_name        | parent_exercise_id | depth 
+-------------+-----------------------------+--------------------+-------
+           1 | Barbell Bench Press         |                    |     0
+           2 | Incline Barbell Bench Press |                  1 |     1
+           3 | Decline Barbell Bench Press |                  1 |     1
+           4 | Close-Grip Bench Press      |                  1 |     1
+           5 | Dumbbell Bench Press        |                  1 |     1
+           6 | Incline Dumbbell Press      |                  5 |     2
+(6 rows)
+
+ user_id |    full_name    
+---------+-----------------
+       1 | Ali Mirza
+       3 | Farhan Javed
+       5 | Haris Rehman
+      10 | Saad Gill
+      11 | Farhan Chaudhry
+      12 | Zainab Khan
+      15 | Usman Khan
+      16 | Noor Mirza
+      20 | Kamran Raza
+      21 | Laiba Baig
+      23 | Farhan Abbasi
+      26 | Rabia Hashmi
+      27 | Sara Baig
+      30 | Rizwan Hashmi
+      33 | Omar Awan
+      34 | Fatima Khan
+      36 | Danish Raza
+      44 | Noman Sheikh
+(18 rows)
+
+ competition_id |           title            | user_id |    full_name    
+----------------+----------------------------+---------+-----------------
+              1 | October Fastest Run Sprint |       4 | Taimur Mirza
+              1 | October Fastest Run Sprint |      12 | Zainab Khan
+              1 | October Fastest Run Sprint |      22 | Amna Iqbal
+              1 | October Fastest Run Sprint |      35 | Ahmed Lodhi
+              1 | October Fastest Run Sprint |      36 | Danish Raza
+              1 | October Fastest Run Sprint |      37 | Talha Bhatti
+              1 | October Fastest Run Sprint |      43 | Danish Malik
+              1 | October Fastest Run Sprint |      45 | Usman Butt
+              4 | Lahore Football Goals Cup  |      39 | Haris Rana
+              5 | November Distance Dash     |      26 | Rabia Hashmi
+              6 | Winter Gym Showdown        |       1 | Ali Mirza
+              6 | Winter Gym Showdown        |      21 | Laiba Baig
+              6 | Winter Gym Showdown        |      23 | Farhan Abbasi
+              6 | Winter Gym Showdown        |      32 | Kamran Butt
+              6 | Winter Gym Showdown        |      34 | Fatima Khan
+              6 | Winter Gym Showdown        |      38 | Salman Sheikh
+              6 | Winter Gym Showdown        |      40 | Noman Butt
+              6 | Winter Gym Showdown        |      43 | Danish Malik
+              7 | September Max Lift Meet    |      20 | Kamran Raza
+              8 | Early Season Goals Derby   |      39 | Haris Rana
+             10 | Mid-Season Fastest Run     |      11 | Farhan Chaudhry
+             10 | Mid-Season Fastest Run     |      17 | Mahnoor Khan
+             10 | Mid-Season Fastest Run     |      31 | Saad Chaudhry
+             10 | Mid-Season Fastest Run     |      40 | Noman Butt
+             10 | Mid-Season Fastest Run     |      45 | Usman Butt
+(25 rows)
+
+ user_id |  full_name   | recorded_runs_group_a | recorded_runs_group_b | mean_pace_group_a | mean_pace_group_b 
+---------+--------------+-----------------------+-----------------------+-------------------+-------------------
+       2 | Junaid Baig  |                    10 |                     5 |              5.36 |              5.69
+       3 | Farhan Javed |                     5 |                     6 |              5.78 |              6.29
+       8 | Adeel Nawaz  |                     5 |                    13 |              6.13 |              6.42
+      14 | Omar Khan    |                    10 |                     1 |              6.01 |              6.29
+      15 | Usman Khan   |                     4 |                     1 |              4.87 |              5.24
+      16 | Noor Mirza   |                     2 |                     5 |              6.00 |              6.38
+      17 | Mahnoor Khan |                     1 |                     1 |              5.29 |              5.59
+      18 | Bilal Bhatti |                     2 |                     1 |              5.82 |              5.96
+      19 | Fatima Anwar |                     3 |                     1 |              6.21 |              6.18
+      21 | Laiba Baig   |                     1 |                     1 |              5.61 |              5.72
+(10 rows)
+
+ user_id |    full_name    | week_start | sports | sessions 
+---------+-----------------+------------+--------+----------
+       1 | Ali Mirza       | 2026-09-14 |      2 |        3
+       2 | Junaid Baig     | 2026-09-14 |      2 |        3
+       3 | Farhan Javed    | 2026-09-14 |      2 |        4
+       4 | Taimur Mirza    | 2026-09-14 |      2 |        5
+       5 | Haris Rehman    | 2026-09-14 |      2 |        5
+      10 | Saad Gill       | 2026-09-14 |      2 |        2
+      11 | Farhan Chaudhry | 2026-09-14 |      2 |        5
+      12 | Zainab Khan     | 2026-09-14 |      2 |        4
+      13 | Junaid Nawaz    | 2026-09-14 |      2 |        3
+      14 | Omar Khan       | 2026-09-14 |      2 |        4
+(10 rows)
+
+ user_id |    full_name    | teams 
+---------+-----------------+-------
+      11 | Farhan Chaudhry |     8
+      34 | Fatima Khan     |     7
+      20 | Kamran Raza     |     6
+      23 | Farhan Abbasi   |     6
+       5 | Haris Rehman    |     5
+      16 | Noor Mirza      |     5
+      30 | Rizwan Hashmi   |     5
+      44 | Noman Sheikh    |     5
+       1 | Ali Mirza       |     4
+      10 | Saad Gill       |     4
+(10 rows)
+
+ competition_id |        title        | registration_deadline | remaining_slots 
+----------------+---------------------+-----------------------+-----------------
+              6 | Winter Gym Showdown | 2026-11-25 23:59:00   |              12
+(1 row)
+
+ month_start | sport_type | activities 
+-------------+------------+------------
+ 2026-09-01  | FOOTBALL   |         27
+ 2026-09-01  | GYM        |        186
+ 2026-09-01  | RUN        |        131
+ 2026-10-01  | FOOTBALL   |         72
+ 2026-10-01  | GYM        |        377
+ 2026-10-01  | RUN        |        258
+ 2026-11-01  | FOOTBALL   |         34
+ 2026-11-01  | GYM        |        158
+ 2026-11-01  | RUN        |        106
+(9 rows)
+
+ month_start |        exercise_name        | logged_sets | recorded_volume_kg | maximum_recorded_kg 
+-------------+-----------------------------+-------------+--------------------+---------------------
+ 2026-09-01  | Barbell Bench Press         |         114 |           54362.50 |               95.00
+ 2026-09-01  | Close-Grip Bench Press      |          75 |           27835.00 |               75.00
+ 2026-09-01  | Dumbbell Bench Press        |          92 |           17015.00 |               37.50
+ 2026-09-01  | Incline Barbell Bench Press |          77 |           23257.50 |               70.00
+ 2026-09-01  | Incline Dumbbell Press      |         132 |           19362.50 |               32.50
+ 2026-10-01  | Barbell Bench Press         |         129 |           56572.50 |               97.50
+ 2026-10-01  | Close-Grip Bench Press      |         137 |           53487.50 |               85.00
+ 2026-10-01  | Dumbbell Bench Press        |         163 |           27160.00 |               40.00
+ 2026-10-01  | Incline Barbell Bench Press |         178 |           77270.00 |               85.00
+ 2026-10-01  | Incline Dumbbell Press      |         253 |           39532.50 |               35.00
+ 2026-11-01  | Barbell Bench Press         |          36 |           20127.50 |              102.50
+ 2026-11-01  | Close-Grip Bench Press      |          47 |           24960.00 |               87.50
+ 2026-11-01  | Dumbbell Bench Press        |          62 |           13852.50 |               40.00
+ 2026-11-01  | Incline Barbell Bench Press |          87 |           29060.00 |               80.00
+ 2026-11-01  | Incline Dumbbell Press      |         104 |           14357.50 |               32.50
+(15 rows)
+
+    team_name     |    full_name    | appearances | goals | assists | minutes 
+------------------+-----------------+-------------+-------+---------+---------
+ DHA Warriors     | Ali Mirza       |           3 |     4 |       0 |     212
+ DHA Warriors     | Farhan Abbasi   |           3 |     3 |       1 |     247
+ DHA Warriors     | Rabia Hashmi    |           2 |     2 |       2 |     148
+ DHA Warriors     | Farhan Chaudhry |           1 |     1 |       0 |      51
+ DHA Warriors     | Usman Khan      |           2 |     1 |       0 |     142
+ DHA Warriors     | Fatima Khan     |           2 |     1 |       2 |     162
+ DHA Warriors     | Haris Rehman    |           2 |     0 |       0 |     179
+ DHA Warriors     | Zainab Khan     |           3 |     0 |       3 |     269
+ DHA Warriors     | Laiba Baig      |           2 |     0 |       0 |     156
+ DHA Warriors     | Rizwan Hashmi   |           3 |     0 |       0 |     212
+ DHA Warriors     | Omar Awan       |           1 |     0 |       2 |      90
+ Gulberg Strikers | Farhan Abbasi   |           3 |     5 |       2 |     234
+(12 rows)
+
+  item_type  | item_id |            name             
+-------------+---------+-----------------------------
+ Competition |       1 | October Fastest Run Sprint
+ Competition |       2 | October Distance Challenge
+ Competition |       3 | Iron October Max Lift
+ Exercise    |       1 | Barbell Bench Press
+ Exercise    |       2 | Incline Barbell Bench Press
+ Exercise    |       3 | Decline Barbell Bench Press
+ Exercise    |       4 | Close-Grip Bench Press
+ Exercise    |       5 | Dumbbell Bench Press
+(8 rows)
+

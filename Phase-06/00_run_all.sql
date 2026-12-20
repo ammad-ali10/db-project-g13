@@ -4,16 +4,16 @@
 --   createdb fitverse
 --   psql -d fitverse -f 00_run_all.sql
 \set ON_ERROR_STOP on
-\echo '>>> 01_schema.sql: creating 14 tables'
+\echo '>>> 01_schema.sql: creating 15 tables'
 \set QUIET on
-\i 01_schema.sql
+\ir 01_schema.sql
 \set QUIET off
 \echo '>>> 02_sample_data.sql: loading sample data'
 \set QUIET on
-\i 02_sample_data.sql
+\ir 02_sample_data.sql
 \set QUIET off
 \echo '>>> 03_verify.sql: row counts and data-quality checks'
-\i 03_verify.sql
+\ir 03_verify.sql
 \echo '>>> 04_constraint_tests.sql: bad data must be rejected'
-\i 04_constraint_tests.sql
+\ir 04_constraint_tests.sql
 \echo '>>> Done: no errors.'

@@ -1,12 +1,10 @@
-# FitVerse Phase 6: Physical Database and Sample Data
+# FitVerse Phase 6
 
-**Group 13 — FitVerse** | Muhammad Ammad Ali (`BCSF25M022`), Muhammad Kamil (`BCSF25M044`)
-**DBMS:** PostgreSQL 16 (compatible with Windows, macOS, and Linux). 14 tables, 18 foreign keys, 7 unique constraints, 42 CHECK constraints, 74 NOT NULL columns, and 9 DEFAULT values.
+Run from the project root with PostgreSQL 16 and psql in PATH:
 
-## Run on a Clean Database (No Manual Fixes)
-
-From inside the `Phase-06` folder:
-
-```bash
+```sh
 createdb fitverse
-psql -d fitverse -f 00_run_all.sql
+psql -X -v ON_ERROR_STOP=1 -d fitverse -f Phase-06/00_run_all.sql
+```
+
+The runner rebuilds the schema, loads sample data and executes the verification and constraint tests. Use a disposable database. Set PGUSER, PGHOST and PGPORT if needed.

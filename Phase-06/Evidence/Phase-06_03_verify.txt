@@ -1,0 +1,75 @@
+=== 1. Row counts ===
+     table_name      | row_count 
+---------------------+-----------
+ workout_sets        |     11505
+ daily_biometrics    |      2759
+ sleep_records       |      2679
+ activities          |      1349
+ personal_records    |      1236
+ run_details         |       495
+ competition_entries |       137
+ football_stats      |       133
+ team_members        |       110
+ users               |        50
+ exercises           |        36
+ routes              |        20
+ teams               |        12
+ competitions        |        10
+ competition_metrics |         4
+(15 rows)
+
+=== 2. Business-rule checks that need more than a CHECK (expected violations = 0) ===
+                                check_name                                | violations 
+--------------------------------------------------------------------------+------------
+ BR-01 subtype row does not match sport_type                              |          0
+ Activity without its subtype detail rows                                 |          0
+ BR-06 exercise ancestry reaches a cycle                                  |          0
+ BR-07 personal record differs from MAX(weight)                           |          0
+ BR-08 captain missing from team_members                                  |          0
+ BR-15 football stats for a team the user is not on / not a football team |          0
+ BR-16 organizer is not ORGANIZER or ADMIN                                |          0
+ BR-11 entry registered after the deadline                                |          0
+ BR-12 competition has more entries than max_participants                 |          0
+ Run: pace outside 3 to 12 min/km                                         |          0
+ Football: minutes_played > duration_mins                                 |          0
+ Activity dated before the user account was created                       |          0
+(12 rows)
+
+=== 3. BR-13: verified_score recomputed from activities (mismatches expected = 0) ===
+ entries_checked | mismatches 
+-----------------+------------
+             137 |          0
+(1 row)
+
+=== 4. Tie-aware leaderboard preview, competition 4 (Football Goals Cup): RANK() skips after a tie ===
+ rank |    full_name    | goals 
+------+-----------------+-------
+    1 | Farhan Abbasi   |  7.00
+    1 | Omar Awan       |  7.00
+    3 | Ali Mirza       |  4.00
+    4 | Noman Sheikh    |  3.00
+    5 | Farhan Javed    |  2.00
+    5 | Saad Gill       |  2.00
+    7 | Farhan Chaudhry |  1.00
+    7 | Haris Rehman    |  1.00
+    7 | Kamran Raza     |  1.00
+    7 | Sara Baig       |  1.00
+   11 | Danish Raza     |  0.00
+   11 | Laiba Baig      |  0.00
+(12 rows)
+
+=== 5. Realism check: average run pace after 7h+ sleep vs under 6h sleep ===
+ sleep_that_night | runs | avg_pace_min_per_km 
+------------------+------+---------------------
+ 7h or more       |  221 |                5.92
+ under 6h         |   76 |                6.27
+(2 rows)
+
+=== 6. Exercise variation tree depth ===
+ depth | exercises 
+-------+-----------
+     1 |        13
+     2 |        21
+     3 |         2
+(3 rows)
+

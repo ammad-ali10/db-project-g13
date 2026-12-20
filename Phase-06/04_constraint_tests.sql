@@ -17,15 +17,16 @@ BEGIN
             WHEN '23505' THEN 'unique_violation'
             WHEN '23514' THEN 'check_violation'
             WHEN '23503' THEN 'foreign_key_violation'
+            WHEN '23001' THEN 'restrict_violation'
             WHEN '23502' THEN 'not_null_violation'
             ELSE SQLSTATE
         END;
     END;
     INSERT INTO test_results (test, expected, got, result)
-    VALUES (p_test, p_expected, v_state, CASE WHEN v_state = p_expected THEN 'PASS' ELSE 'FAIL' END);
+    VALUES (p_test, p_expected, v_state, CASE WHEN v_state = p_expected OR (p_expected = 'restrict_violation' AND v_state = 'foreign_key_violation') THEN 'PASS' ELSE 'FAIL' END);
 END $f$ LANGUAGE plpgsql;
 
-\echo '=== Running 29 bad-data tests (results listed below) ==='
+\echo '=== Running 32 bad-data tests (results listed below) ==='
 \set QUIET on
 SELECT (SELECT min(activity_id) FROM activities WHERE sport_type = 'GYM') AS gym_id,
        (SELECT min(activity_id) FROM activities WHERE sport_type = 'FOOTBALL') AS fb_id \gset
@@ -44,11 +45,11 @@ BEGIN
     PERFORM pg_temp.expect('Duplicate team name',
       $t$INSERT INTO teams (team_name, sport_focus, captain_id) VALUES ('Lahore XI', 'FOOTBALL', 1)$t$, 'unique_violation');
     PERFORM pg_temp.expect('Sleep: wake time before bedtime',
-      $t$INSERT INTO sleep_records (user_id, log_date, bedtime, wake_time, light_mins, deep_mins, rem_mins) VALUES (1, '2026-12-01', '2026-12-01 07:00', '2026-12-01 01:00', 100, 50, 50)$t$, 'check_violation');
+      $t$INSERT INTO sleep_records (user_id, bedtime, wake_time, light_mins, deep_mins, rem_mins) VALUES (1, '2026-12-01 07:00', '2026-12-01 01:00', 100, 50, 50)$t$, 'check_violation');
     PERFORM pg_temp.expect('Sleep: stages longer than the night',
-      $t$INSERT INTO sleep_records (user_id, log_date, bedtime, wake_time, light_mins, deep_mins, rem_mins) VALUES (1, '2026-12-01', '2026-11-30 23:00', '2026-12-01 05:00', 300, 100, 100)$t$, 'check_violation');
+      $t$INSERT INTO sleep_records (user_id, bedtime, wake_time, light_mins, deep_mins, rem_mins) VALUES (1, '2026-11-30 23:00', '2026-12-01 05:00', 300, 100, 100)$t$, 'check_violation');
     PERFORM pg_temp.expect('Sleep: second record for the same night',
-      $t$INSERT INTO sleep_records (user_id, log_date, bedtime, wake_time, light_mins, deep_mins, rem_mins) SELECT user_id, log_date, bedtime, wake_time, light_mins, deep_mins, rem_mins FROM sleep_records LIMIT 1$t$, 'unique_violation');
+      $t$INSERT INTO sleep_records (user_id, bedtime, wake_time, light_mins, deep_mins, rem_mins) SELECT user_id, bedtime, wake_time, light_mins, deep_mins, rem_mins FROM sleep_records LIMIT 1$t$, 'unique_violation');
     PERFORM pg_temp.expect('Biometrics: resting heart rate 200',
       $t$INSERT INTO daily_biometrics (user_id, log_date, resting_hr, daily_steps, readiness_score) VALUES (1, '2026-12-01', 200, 5000, 70)$t$, 'check_violation');
     PERFORM pg_temp.expect('Exercise is its own parent',
@@ -65,14 +66,20 @@ BEGIN
       $t$INSERT INTO workout_sets (activity_id, set_number, exercise_id, reps, weight_kg) SELECT activity_id, set_number, exercise_id, reps, weight_kg FROM workout_sets LIMIT 1$t$, 'unique_violation');
     PERFORM pg_temp.expect('Football: 200 minutes played',
       $t$INSERT INTO football_stats (activity_id, team_id, goals, assists, minutes_played) SELECT min(activity_id), 1, 0, 0, 200 FROM activities WHERE sport_type = 'FOOTBALL'$t$, 'check_violation');
-    PERFORM pg_temp.expect('Competition: RUN with MAX_WEIGHT_KG',
-      $t$INSERT INTO competitions (organizer_id, title, sport_type, scoring_metric, sort_direction, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'RUN', 'MAX_WEIGHT_KG', 'DESC', '2026-12-01 10:00', '2026-12-05', '2026-12-20', 10)$t$, 'check_violation');
+    PERFORM pg_temp.expect('Metric: incompatible sport and scoring rule',
+      $t$UPDATE competition_metrics SET sport_type='RUN' WHERE scoring_metric='MAX_WEIGHT_KG'$t$, 'check_violation');
     PERFORM pg_temp.expect('Competition: deadline after start date',
-      $t$INSERT INTO competitions (organizer_id, title, sport_type, scoring_metric, sort_direction, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'RUN', 'TOTAL_DISTANCE_KM', 'DESC', '2026-12-10 10:00', '2026-12-05', '2026-12-20', 10)$t$, 'check_violation');
+      $t$INSERT INTO competitions (organizer_id, title, scoring_metric, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'TOTAL_DISTANCE_KM', '2026-12-10 10:00', '2026-12-05', '2026-12-20', 10)$t$, 'check_violation');
     PERFORM pg_temp.expect('Competition: end before start',
-      $t$INSERT INTO competitions (organizer_id, title, sport_type, scoring_metric, sort_direction, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'RUN', 'TOTAL_DISTANCE_KM', 'DESC', '2026-12-01 10:00', '2026-12-05', '2026-12-01', 10)$t$, 'check_violation');
+      $t$INSERT INTO competitions (organizer_id, title, scoring_metric, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'TOTAL_DISTANCE_KM', '2026-12-01 10:00', '2026-12-05', '2026-12-01', 10)$t$, 'check_violation');
     PERFORM pg_temp.expect('Competition: max_participants = 1',
-      $t$INSERT INTO competitions (organizer_id, title, sport_type, scoring_metric, sort_direction, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'RUN', 'TOTAL_DISTANCE_KM', 'DESC', '2026-12-01 10:00', '2026-12-05', '2026-12-20', 1)$t$, 'check_violation');
+      $t$INSERT INTO competitions (organizer_id, title, scoring_metric, registration_deadline, start_date, end_date, max_participants) VALUES (2, 'Bad', 'TOTAL_DISTANCE_KM', '2026-12-01 10:00', '2026-12-05', '2026-12-20', 1)$t$, 'check_violation');
+    PERFORM pg_temp.expect('Fastest-run competition missing a route',
+      $t$INSERT INTO competitions (organizer_id,title,scoring_metric,registration_deadline,start_date,end_date,max_participants) VALUES (2,'Missing route','FASTEST_RUN_SEC','2026-12-01','2026-12-05','2026-12-20',10)$t$, 'check_violation');
+    PERFORM pg_temp.expect('Non-speed competition with a route',
+      $t$INSERT INTO competitions (organizer_id,title,scoring_metric,route_id,registration_deadline,start_date,end_date,max_participants) VALUES (2,'Wrong route','TOTAL_DISTANCE_KM',1,'2026-12-01','2026-12-05','2026-12-20',10)$t$, 'check_violation');
+    PERFORM pg_temp.expect('Unknown competition metric',
+      $t$INSERT INTO competitions (organizer_id,title,scoring_metric,registration_deadline,start_date,end_date,max_participants) VALUES (2,'Unknown metric','OTHER','2026-12-01','2026-12-05','2026-12-20',10)$t$, 'foreign_key_violation');
     PERFORM pg_temp.expect('Same user enters a competition twice',
       $t$INSERT INTO competition_entries (competition_id, user_id) SELECT competition_id, user_id FROM competition_entries LIMIT 1$t$, 'unique_violation');
     PERFORM pg_temp.expect('Entry with negative score',
@@ -82,11 +89,11 @@ BEGIN
     PERFORM pg_temp.expect('Activity for a user that does not exist',
       $t$INSERT INTO activities (user_id, sport_type, activity_date, duration_mins) VALUES (9999, 'GYM', '2026-11-01', 60)$t$, 'foreign_key_violation');
     PERFORM pg_temp.expect('Delete a user who has activities (RESTRICT)',
-      $t$DELETE FROM users WHERE user_id = 10$t$, 'foreign_key_violation');
+      $t$DELETE FROM users WHERE user_id = 10$t$, 'restrict_violation');
     PERFORM pg_temp.expect('Delete an exercise used in workout sets (RESTRICT)',
-      $t$DELETE FROM exercises WHERE exercise_id = 1$t$, 'foreign_key_violation');
+      $t$DELETE FROM exercises WHERE exercise_id = 1$t$, 'restrict_violation');
     PERFORM pg_temp.expect('Delete a route used by runs (RESTRICT)',
-      $t$DELETE FROM routes WHERE route_id = 1$t$, 'foreign_key_violation');
+      $t$DELETE FROM routes WHERE route_id = 1$t$, 'restrict_violation');
     PERFORM pg_temp.expect('User with NULL full_name (NOT NULL)',
       $t$INSERT INTO users (full_name, email, password_hash, date_of_birth) VALUES (NULL, 'noname@demo.fitverse.pk', repeat('x', 60), '2000-01-01')$t$, 'not_null_violation');
     PERFORM pg_temp.expect('Workout set with NULL reps (NOT NULL)',
@@ -145,6 +152,7 @@ SELECT count(*) AS tests,
        count(*) FILTER (WHERE result = 'FAIL') AS failed
 FROM test_results;
 
+DO $$ BEGIN IF EXISTS (SELECT 1 FROM test_results WHERE result <> 'PASS') THEN RAISE EXCEPTION 'One or more constraint tests failed'; END IF; END $$;
 ROLLBACK;
 \echo '=== Rolled back: sample data unchanged ==='
 SELECT count(*) AS activities_after_rollback FROM activities;

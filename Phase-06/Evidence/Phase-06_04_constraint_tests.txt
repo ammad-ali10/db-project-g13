@@ -1,0 +1,80 @@
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+=== Running 32 bad-data tests (results listed below) ===
+DO
+=== DEFAULT value verification (users.role, users.is_active, users.created_at) ===
+INSERT 0 1
+             email              |  role   | is_active | has_created_at | result 
+--------------------------------+---------+-----------+----------------+--------
+ defaults.test@demo.fitverse.pk | ATHLETE | t         | t              | PASS
+(1 row)
+
+=== Referential actions that must succeed (CASCADE, SET NULL) ===
+CREATE TABLE
+INSERT 0 1
+DELETE 1
+UPDATE 1
+INSERT 0 1
+DELETE 1
+UPDATE 1
+INSERT 0 2
+INSERT 0 1
+DELETE 1
+UPDATE 1
+                              test                              | before_value | after_value 
+----------------------------------------------------------------+--------------+-------------
+ CASCADE: delete a GYM activity -> its workout_sets             | 20           | 0
+ CASCADE: delete a FOOTBALL activity -> its football_stats      | 1            | 0
+ SET NULL: delete base exercise -> variation parent_exercise_id | 900          | NULL
+(3 rows)
+
+ n  |                        test                        |       expected        |          got          | result 
+----+----------------------------------------------------+-----------------------+-----------------------+--------
+  1 | Duplicate e-mail                                   | unique_violation      | unique_violation      | PASS
+  2 | E-mail with capital letters                        | check_violation       | check_violation       | PASS
+  3 | Date of birth in the future                        | check_violation       | check_violation       | PASS
+  4 | Unknown role                                       | check_violation       | check_violation       | PASS
+  5 | Duplicate team name                                | unique_violation      | unique_violation      | PASS
+  6 | Sleep: wake time before bedtime                    | check_violation       | check_violation       | PASS
+  7 | Sleep: stages longer than the night                | check_violation       | check_violation       | PASS
+  8 | Sleep: second record for the same night            | unique_violation      | unique_violation      | PASS
+  9 | Biometrics: resting heart rate 200                 | check_violation       | check_violation       | PASS
+ 10 | Exercise is its own parent                         | check_violation       | check_violation       | PASS
+ 11 | Activity dated in the future                       | check_violation       | check_violation       | PASS
+ 12 | Activity with duration 0                           | check_violation       | check_violation       | PASS
+ 13 | Activity with unknown sport                        | check_violation       | check_violation       | PASS
+ 14 | Workout set with weight 600 kg                     | check_violation       | check_violation       | PASS
+ 15 | Duplicate set number inside one activity           | unique_violation      | unique_violation      | PASS
+ 16 | Football: 200 minutes played                       | check_violation       | check_violation       | PASS
+ 17 | Metric: incompatible sport and scoring rule        | check_violation       | check_violation       | PASS
+ 18 | Competition: deadline after start date             | check_violation       | check_violation       | PASS
+ 19 | Competition: end before start                      | check_violation       | check_violation       | PASS
+ 20 | Competition: max_participants = 1                  | check_violation       | check_violation       | PASS
+ 21 | Fastest-run competition missing a route            | check_violation       | check_violation       | PASS
+ 22 | Non-speed competition with a route                 | check_violation       | check_violation       | PASS
+ 23 | Unknown competition metric                         | foreign_key_violation | foreign_key_violation | PASS
+ 24 | Same user enters a competition twice               | unique_violation      | unique_violation      | PASS
+ 25 | Entry with negative score                          | check_violation       | check_violation       | PASS
+ 26 | Same user joins a team twice                       | unique_violation      | unique_violation      | PASS
+ 27 | Activity for a user that does not exist            | foreign_key_violation | foreign_key_violation | PASS
+ 28 | Delete a user who has activities (RESTRICT)        | restrict_violation    | restrict_violation    | PASS
+ 29 | Delete an exercise used in workout sets (RESTRICT) | restrict_violation    | restrict_violation    | PASS
+ 30 | Delete a route used by runs (RESTRICT)             | restrict_violation    | restrict_violation    | PASS
+ 31 | User with NULL full_name (NOT NULL)                | not_null_violation    | not_null_violation    | PASS
+ 32 | Workout set with NULL reps (NOT NULL)              | not_null_violation    | not_null_violation    | PASS
+(32 rows)
+
+ tests | passed | failed 
+-------+--------+--------
+    32 |     32 |      0
+(1 row)
+
+DO
+ROLLBACK
+=== Rolled back: sample data unchanged ===
+ activities_after_rollback 
+---------------------------
+                      1349
+(1 row)
+

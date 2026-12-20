@@ -1,0 +1,20 @@
+DO
+GRANT
+REVOKE
+GRANT
+ can_read_directory | can_read_private_users | can_read_private_sleep 
+--------------------+------------------------+------------------------
+ t                  | f                      | f
+(1 row)
+
+SET
+ user_id |  full_name   
+---------+--------------
+       1 | Ali Mirza
+       2 | Junaid Baig
+       3 | Farhan Javed
+       4 | Taimur Mirza
+       5 | Haris Rehman
+(5 rows)
+
+RESET

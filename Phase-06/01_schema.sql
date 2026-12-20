@@ -1,12 +1,13 @@
 -- ============================================================
 -- FitVerse | Phase 6 | 01_schema.sql
--- Physical schema for PostgreSQL (14 tables, 18 foreign keys).
+-- Physical schema for PostgreSQL (15 tables, 20 foreign keys).
 -- Re-runnable: drops existing FitVerse tables first.
 -- Run order: 01_schema.sql, 02_sample_data.sql, 03_verify.sql, 04_constraint_tests.sql
 -- ============================================================
 
 SET client_min_messages = warning;
-DROP TABLE IF EXISTS competition_entries, competitions, personal_records, football_stats, run_details, workout_sets, activities, exercises, routes, daily_biometrics, sleep_records, team_members, teams, users CASCADE;
+DROP VIEW IF EXISTS v_leaderboards, v_sleep_vs_pace, v_sleep_quality, v_personal_records, v_public_athletes, v_competition_scores CASCADE;
+DROP TABLE IF EXISTS competition_entries, competitions, competition_metrics, personal_records, football_stats, run_details, workout_sets, activities, exercises, routes, daily_biometrics, sleep_records, team_members, teams, users CASCADE;
 
 -- users: Registered people: athletes, organizers, analysts and administrators. Users are soft-deleted with is_active.
 CREATE TABLE users (
@@ -55,7 +56,7 @@ CREATE TABLE team_members (
 CREATE TABLE sleep_records (
     sleep_id                SERIAL        NOT NULL,
     user_id                 INT           NOT NULL,
-    log_date                DATE          NOT NULL,
+    log_date                DATE          GENERATED ALWAYS AS (wake_time::date) STORED NOT NULL,
     bedtime                 TIMESTAMP     NOT NULL,
     wake_time               TIMESTAMP     NOT NULL,
     light_mins              INT           NOT NULL,
@@ -68,7 +69,6 @@ CREATE TABLE sleep_records (
     CONSTRAINT ck_sleep_deep CHECK (deep_mins >= 0),
     CONSTRAINT ck_sleep_rem CHECK (rem_mins >= 0),
     CONSTRAINT ck_sleep_stages_fit CHECK (light_mins + deep_mins + rem_mins <= EXTRACT(EPOCH FROM (wake_time - bedtime)) / 60),
-    CONSTRAINT ck_sleep_logdate CHECK (log_date = wake_time::DATE),
     CONSTRAINT fk_sleep_records_user FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE RESTRICT
 );
 
@@ -185,33 +185,40 @@ CREATE TABLE personal_records (
     CONSTRAINT fk_personal_records_exercise FOREIGN KEY (exercise_id) REFERENCES exercises (exercise_id) ON DELETE RESTRICT
 );
 
--- competitions: Sport-specific challenge with scoring metric, ranking direction, registration deadline, window and cap.
+-- competition_metrics: normalized catalog of sport-specific scoring configurations.
+CREATE TABLE competition_metrics (
+    scoring_metric VARCHAR(50) PRIMARY KEY,
+    sport_type VARCHAR(10) NOT NULL,
+    sort_direction VARCHAR(4) NOT NULL,
+    CONSTRAINT ck_metric_configuration CHECK (
+        (scoring_metric = 'FASTEST_RUN_SEC' AND sport_type = 'RUN' AND sort_direction = 'ASC')
+        OR (scoring_metric = 'TOTAL_DISTANCE_KM' AND sport_type = 'RUN' AND sort_direction = 'DESC')
+        OR (scoring_metric = 'MAX_WEIGHT_KG' AND sport_type = 'GYM' AND sort_direction = 'DESC')
+        OR (scoring_metric = 'TOTAL_GOALS' AND sport_type = 'FOOTBALL' AND sort_direction = 'DESC')
+    )
+);
+
+-- competitions: Sport-specific challenge referencing a scoring metric; fixed route for fastest-run challenges.
 CREATE TABLE competitions (
     competition_id          SERIAL        NOT NULL,
     organizer_id            INT           NOT NULL,
     title                   VARCHAR(150)  NOT NULL,
-    sport_type              VARCHAR(10)   NOT NULL,
     scoring_metric          VARCHAR(50)   NOT NULL,
-    sort_direction          VARCHAR(4)    NOT NULL,
+    route_id                INT,
     registration_deadline   TIMESTAMP     NOT NULL,
     start_date              DATE          NOT NULL,
     end_date                DATE          NOT NULL,
     max_participants        INT           NOT NULL,
     CONSTRAINT pk_competitions PRIMARY KEY (competition_id),
     CONSTRAINT ck_comp_title CHECK (btrim(title) <> ''),
-    CONSTRAINT ck_comp_sport CHECK (sport_type IN ('GYM', 'RUN', 'FOOTBALL')),
-    CONSTRAINT ck_comp_metric CHECK (scoring_metric IN ('FASTEST_RUN_SEC', 'TOTAL_DISTANCE_KM', 'MAX_WEIGHT_KG', 'TOTAL_GOALS')),
-    CONSTRAINT ck_comp_direction CHECK (sort_direction IN ('ASC', 'DESC')),
-    CONSTRAINT ck_comp_valid_tuple CHECK (
-        (sport_type = 'RUN' AND scoring_metric = 'FASTEST_RUN_SEC' AND sort_direction = 'ASC')
-        OR (sport_type = 'RUN' AND scoring_metric = 'TOTAL_DISTANCE_KM' AND sort_direction = 'DESC')
-        OR (sport_type = 'GYM' AND scoring_metric = 'MAX_WEIGHT_KG' AND sort_direction = 'DESC')
-        OR (sport_type = 'FOOTBALL' AND scoring_metric = 'TOTAL_GOALS' AND sort_direction = 'DESC')
-    ),
+    CONSTRAINT ck_comp_route CHECK ((scoring_metric = 'FASTEST_RUN_SEC' AND route_id IS NOT NULL)
+                                OR (scoring_metric <> 'FASTEST_RUN_SEC' AND route_id IS NULL)),
     CONSTRAINT ck_comp_deadline CHECK (registration_deadline::DATE <= start_date),
     CONSTRAINT ck_comp_dates CHECK (end_date >= start_date),
     CONSTRAINT ck_comp_max CHECK (max_participants >= 2),
-    CONSTRAINT fk_competitions_organizer FOREIGN KEY (organizer_id) REFERENCES users (user_id) ON DELETE RESTRICT
+    CONSTRAINT fk_competitions_organizer FOREIGN KEY (organizer_id) REFERENCES users (user_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_competitions_metric FOREIGN KEY (scoring_metric) REFERENCES competition_metrics (scoring_metric) ON DELETE RESTRICT,
+    CONSTRAINT fk_competitions_route FOREIGN KEY (route_id) REFERENCES routes (route_id) ON DELETE RESTRICT
 );
 
 -- competition_entries: Associative table: a user's entry in a competition (M:N) with the verified score.
@@ -249,7 +256,7 @@ COMMENT ON COLUMN team_members.joined_at IS 'When the user joined the team.';
 COMMENT ON TABLE sleep_records IS 'One night of smartwatch sleep per user. Total sleep and sleep score are derived in views (Phase 7).';
 COMMENT ON COLUMN sleep_records.sleep_id IS 'Surrogate key of the sleep record.';
 COMMENT ON COLUMN sleep_records.user_id IS 'User who slept.';
-COMMENT ON COLUMN sleep_records.log_date IS 'Calendar date the user woke up.';
+COMMENT ON COLUMN sleep_records.log_date IS 'Calendar date of wake_time; generated by PostgreSQL, not supplied by callers.';
 COMMENT ON COLUMN sleep_records.bedtime IS 'Time the user went to bed.';
 COMMENT ON COLUMN sleep_records.wake_time IS 'Time the user woke up.';
 COMMENT ON COLUMN sleep_records.light_mins IS 'Minutes of light sleep.';
@@ -284,7 +291,7 @@ COMMENT ON COLUMN workout_sets.activity_id IS 'Owning GYM activity.';
 COMMENT ON COLUMN workout_sets.set_number IS 'Order of the set inside the activity (partial key).';
 COMMENT ON COLUMN workout_sets.exercise_id IS 'Exercise performed in this set.';
 COMMENT ON COLUMN workout_sets.reps IS 'Repetitions performed (1 to 200).';
-COMMENT ON COLUMN workout_sets.weight_kg IS 'Weight lifted in kilograms (0 to 500).';
+COMMENT ON COLUMN workout_sets.weight_kg IS 'Recorded weight in kilograms (greater than 0 through 500).';
 COMMENT ON TABLE run_details IS 'Subtype of activities for RUN sessions: route and finish time.';
 COMMENT ON COLUMN run_details.activity_id IS 'The RUN activity (primary key and foreign key).';
 COMMENT ON COLUMN run_details.route_id IS 'Standardized route that was run.';
@@ -301,13 +308,16 @@ COMMENT ON COLUMN personal_records.user_id IS 'User who holds the record.';
 COMMENT ON COLUMN personal_records.exercise_id IS 'Exercise the record is for.';
 COMMENT ON COLUMN personal_records.best_weight_kg IS 'Heaviest weight lifted, in kilograms.';
 COMMENT ON COLUMN personal_records.achieved_date IS 'Date of the activity that set the record.';
-COMMENT ON TABLE competitions IS 'Sport-specific challenge with scoring metric, ranking direction, registration deadline, window and cap.';
+COMMENT ON TABLE competitions IS 'Sport-specific challenge referencing a scoring metric; fixed route for fastest-run challenges.';
 COMMENT ON COLUMN competitions.competition_id IS 'Surrogate key of the competition.';
 COMMENT ON COLUMN competitions.organizer_id IS 'User who organizes the competition.';
 COMMENT ON COLUMN competitions.title IS 'Competition title.';
-COMMENT ON COLUMN competitions.sport_type IS 'Sport the competition is for.';
 COMMENT ON COLUMN competitions.scoring_metric IS 'What is scored: FASTEST_RUN_SEC, TOTAL_DISTANCE_KM, MAX_WEIGHT_KG or TOTAL_GOALS.';
-COMMENT ON COLUMN competitions.sort_direction IS 'ASC (lower is better) or DESC (higher is better).';
+COMMENT ON TABLE competition_metrics IS 'Four fixed competition metric configurations; one row per scoring metric.';
+COMMENT ON COLUMN competition_metrics.scoring_metric IS 'Name of scoring metric (primary key).';
+COMMENT ON COLUMN competition_metrics.sport_type IS 'Sport eligible for this metric.';
+COMMENT ON COLUMN competition_metrics.sort_direction IS 'ASC for lower-is-better; DESC for higher-is-better.';
+COMMENT ON COLUMN competitions.route_id IS 'Required standardized route for FASTEST_RUN_SEC; NULL for other metrics.';
 COMMENT ON COLUMN competitions.registration_deadline IS 'Last moment to register.';
 COMMENT ON COLUMN competitions.start_date IS 'First day of the competition window.';
 COMMENT ON COLUMN competitions.end_date IS 'Last day of the competition window.';
